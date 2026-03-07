@@ -250,7 +250,7 @@ See `PHASES.md` for full detail. Quick status:
 - [x] CLAUDE.md created
 - [x] PHASES.md created
 - [x] Supabase schema written
-- [ ] GitHub repo initialized
+- [x] GitHub repo initialized
 - [ ] Supabase project created (run schema.sql)
 - [ ] Docker Desktop + N8N running locally, Cloudflare Tunnel configured
 - [ ] Phase 1 Claude Code session started

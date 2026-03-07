@@ -13,8 +13,8 @@
 - [x] PHASES.md written
 - [x] Supabase schema written (`supabase/schema.sql`)
 - [x] Agent system prompts written (`agents/*.md`)
-- [ ] GitHub repo initialized at `github.com/LoganLundgren/clipforge-ai`
-- [ ] All files committed to `main` branch
+- [x] GitHub repo initialized at `github.com/LoganLundgren/clipforge-ai`
+- [x] All files committed to `main` branch
 - [ ] Supabase project created (free tier at supabase.com)
 - [ ] Schema applied via Supabase MCP or SQL editor
 - [ ] `.env` file created locally with placeholder keys
