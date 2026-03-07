@@ -15,9 +15,9 @@
 - [x] Agent system prompts written (`agents/*.md`)
 - [x] GitHub repo initialized at `github.com/LoganLundgren/clipforge-ai`
 - [x] All files committed to `main` branch
-- [ ] Supabase project created (free tier at supabase.com)
-- [ ] Schema applied via Supabase MCP or SQL editor
-- [ ] `.env` file created locally with placeholder keys
+- [x] Supabase project created (free tier — project ID: dzdpscbpalttlcqknepv)
+- [x] Schema applied via Supabase MCP (12 tables, all RLS enabled)
+- [x] `.env.example` created with placeholder keys (`.env` in .gitignore)
 - [x] Local Windows 11 PC designated as host (replaces VPS)
 - [ ] Docker Desktop for Windows installed
 - [ ] N8N running via Docker Compose on Windows

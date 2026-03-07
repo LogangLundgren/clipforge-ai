@@ -20,7 +20,7 @@ Trend Research → Script/Source → Produce Video → Publish → Analyze → F
 
 **Owner:** Logan  
 **GitHub Repo:** github.com/LoganLundgren/clipforge-ai  
-**Supabase Project:** [update when created]  
+**Supabase Project:** dzdpscbpalttlcqknepv (clipforge-ai, us-east-1)  
 **N8N Instance:** http://localhost:5678 (exposed via Cloudflare Tunnel)  
 **Current Phase:** Phase 0 — Dev Environment Setup
 
@@ -251,7 +251,7 @@ See `PHASES.md` for full detail. Quick status:
 - [x] PHASES.md created
 - [x] Supabase schema written
 - [x] GitHub repo initialized
-- [ ] Supabase project created (run schema.sql)
+- [x] Supabase project created (run schema.sql)
 - [ ] Docker Desktop + N8N running locally, Cloudflare Tunnel configured
 - [ ] Phase 1 Claude Code session started
 
