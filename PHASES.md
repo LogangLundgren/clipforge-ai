@@ -29,6 +29,26 @@
 
 ---
 
+## PHASE 0.5 — Company Org Structure
+**Goal:** Agent system restructured as a company org chart with defined roles, communication protocols, and governance.
+
+- [x] Company org structure defined — 6 executive agents with role profiles
+- [x] CEO (Orchestrator & Strategist) — `agents/company/CEO.md`
+- [x] CMO (Research & Viral Strategy) — `agents/company/CMO.md`
+- [x] CCO (Content & Creative) — `agents/company/CCO.md`
+- [x] COO (Operations & Publishing) — `agents/company/COO.md`
+- [x] CFO (Analytics & Revenue) — `agents/company/CFO.md`
+- [x] CXO (Experiments & Growth) — `agents/company/CXO.md`
+- [x] Board meeting template created — `agents/company/BOARD_MEETING.md`
+- [x] Onboarding guide created — `agents/company/ONBOARDING.md`
+- [x] Communications protocol defined — `agents/company/COMMS_PROTOCOL.md`
+- [x] CLAUDE.md updated to reference company structure
+- [x] PHASES.md updated with Phase 0.5
+
+**Exit criteria:** All 6 executive role profiles written with KPIs, decision authority, and I/O contracts. Board meeting template, onboarding doc, and comms protocol complete. CLAUDE.md references new structure.
+
+---
+
 ## PHASE 1 — Research Agent + Content Acquisition
 **Goal:** Research Agent running daily, yt-dlp downloading source videos, clip queue populating Supabase.
 
@@ -228,3 +248,4 @@
 | 2026-03-06 | Stock B-roll over AI video gen | Cheaper, faster, equivalent quality for Shorts format |
 | 2026-03-06 | Add Experiment Agent | A/B testing is how you compound growth — most farms skip this |
 | 2026-03-06 | Local Windows PC replaces VPS | Stable home internet + Cloudflare Tunnel; eliminates $6/mo VPS cost |
+| 2026-03-08 | Agent system restructured as company org chart | 6 C-suite executives with KPIs, decision authority, board meetings, and comms protocol — clearer ownership and escalation paths |

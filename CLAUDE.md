@@ -103,21 +103,46 @@ Use for: committing completed work, creating branches, reading existing code.
 
 ---
 
-## Agent System
+## Agent System — ClipForge Media Company Structure
 
-All agents are Claude API calls. System prompts live in `agents/` directory.
-Each agent has a defined input contract, output contract, and Supabase table it writes to.
+The agent system is organized as a company org chart under the brand **ClipForge Media**.
+Each agent is a C-suite executive with a defined mandate, KPIs, decision authority, and
+communication contracts. Full role profiles live in `agents/company/`.
 
-| Agent | Prompt File | Runs | Output Table |
-|---|---|---|---|
-| Research Agent | `agents/research.md` | Daily 6AM | `content_briefs` |
-| Content Sourcer | `agents/sourcer.md` | On brief creation | `video_queue` |
-| Script Generator | `agents/scriptwriter.md` | On brief creation (synthetic) | `scripts` |
-| Video Producer | `agents/producer.md` | On source/script ready | `render_queue` |
-| Metadata Generator | `agents/metadata.md` | On render complete | `publish_queue` |
-| Publishing Agent | `agents/publisher.md` | Scheduled windows | `published_posts` |
-| Analytics Agent | `agents/analytics.md` | Daily 11PM | `analytics` |
-| Experiment Agent | `agents/experiment.md` | Weekly | `experiments` |
+### Executive Team
+
+| Executive | Agent ID | Role File | Mandate | Key Tables |
+|---|---|---|---|---|
+| CEO | `ceo-orchestrator` | `agents/company/CEO.md` | Strategic direction, conflict resolution, board meetings | `niches` (final authority), `board_meetings` |
+| CMO | `cmo-research` | `agents/company/CMO.md` | Trend research, niche scoring, content briefs | `niches`, `content_briefs` |
+| CCO | `cco-creative` | `agents/company/CCO.md` | All content production (scripts, rendering, metadata) | `scripts`, `render_queue`, `video_queue` |
+| COO | `coo-operations` | `agents/company/COO.md` | Publishing, account management, scheduling | `publish_queue`, `published_posts`, `accounts` |
+| CFO | `cfo-analytics` | `agents/company/CFO.md` | Performance analytics, revenue tracking | `analytics` |
+| CXO | `cxo-experiments` | `agents/company/CXO.md` | A/B testing, growth optimization | `experiments` |
+
+### Company Protocols
+
+| Document | Purpose |
+|---|---|
+| `agents/company/BOARD_MEETING.md` | Weekly board meeting template — CEO receives reports, issues strategic memo |
+| `agents/company/ONBOARDING.md` | New session onboarding — how the company is structured and decisions flow |
+| `agents/company/COMMS_PROTOCOL.md` | Inter-agent JSON message format, storage rules, CEO escalation protocol |
+
+### Legacy Agent Prompts
+
+Original agent system prompts are preserved in `agents/*.md` for reference.
+The company executive profiles in `agents/company/` supersede them.
+
+| Agent | Prompt File | Now Part Of |
+|---|---|---|
+| Research Agent | `agents/research.md` | CMO department |
+| Content Sourcer | `agents/sourcer.md` | CMO department (direct report) |
+| Script Generator | `agents/scriptwriter.md` | CCO department (sub-agent) |
+| Video Producer | `agents/producer.md` | CCO department (sub-agent) |
+| Metadata Generator | `agents/metadata.md` | CCO department (sub-agent) |
+| Publishing Agent | `agents/publisher.md` | COO department (sub-agent) |
+| Analytics Agent | `agents/analytics.md` | CFO department |
+| Experiment Agent | `agents/experiment.md` | CXO department |
 
 ---
 
@@ -125,17 +150,19 @@ Each agent has a defined input contract, output contract, and Supabase table it 
 
 Full SQL in `supabase/schema.sql`. Key tables:
 
-- **niches** — active niche tracks with scoring data
-- **content_briefs** — daily briefs from Research Agent per niche
-- **video_queue** — source videos downloaded and awaiting production
-- **scripts** — AI-generated scripts for synthetic track
-- **render_queue** — videos in production (Remotion jobs)
-- **publish_queue** — finished videos awaiting platform posting
-- **published_posts** — log of all posted content with URLs
-- **analytics** — time-series performance data per post per platform
-- **experiments** — A/B test configs and results
-- **brand_kits** — per-niche brand configuration
-- **accounts** — social media account registry
+- **niches** — active niche tracks with scoring data (CMO writes, CEO approves swaps)
+- **content_briefs** — daily briefs from CMO per niche
+- **video_queue** — source videos downloaded and awaiting production (CCO)
+- **scripts** — AI-generated scripts for synthetic track (CCO)
+- **render_queue** — videos in production / Remotion jobs (CCO)
+- **publish_queue** — finished videos awaiting platform posting (COO)
+- **published_posts** — log of all posted content with URLs (COO)
+- **analytics** — time-series performance data per post per platform (CFO)
+- **experiments** — A/B test configs and results (CXO)
+- **brand_kits** — per-niche brand configuration (CCO reads, CXO updates via CEO approval)
+- **accounts** — social media account registry (COO)
+- **board_meetings** — weekly board meeting records with all executive reports + CEO memo
+- **escalations** — CEO escalation log for decisions exceeding executive authority
 
 ---
 
@@ -164,14 +191,24 @@ clipforge/
 ├── README.md                  ← Project overview
 │
 ├── agents/                    ← Claude system prompts
-│   ├── research.md
-│   ├── sourcer.md
-│   ├── scriptwriter.md
-│   ├── producer.md
-│   ├── metadata.md
-│   ├── publisher.md
-│   ├── analytics.md
-│   └── experiment.md
+│   ├── company/               ← Company org structure (active)
+│   │   ├── CEO.md             ← Orchestrator & Strategist
+│   │   ├── CMO.md             ← Research & Viral Strategy
+│   │   ├── CCO.md             ← Content & Creative
+│   │   ├── COO.md             ← Operations & Publishing
+│   │   ├── CFO.md             ← Analytics & Revenue
+│   │   ├── CXO.md             ← Experiments & Growth
+│   │   ├── BOARD_MEETING.md   ← Weekly board meeting template
+│   │   ├── ONBOARDING.md      ← New session onboarding guide
+│   │   └── COMMS_PROTOCOL.md  ← Inter-agent communication spec
+│   ├── research.md            ← Legacy prompt (→ CMO)
+│   ├── sourcer.md             ← Legacy prompt (→ CMO dept)
+│   ├── scriptwriter.md        ← Legacy prompt (→ CCO dept)
+│   ├── producer.md            ← Legacy prompt (→ CCO dept)
+│   ├── metadata.md            ← Legacy prompt (→ CCO dept)
+│   ├── publisher.md           ← Legacy prompt (→ COO dept)
+│   ├── analytics.md           ← Legacy prompt (→ CFO)
+│   └── experiment.md          ← Legacy prompt (→ CXO)
 │
 ├── supabase/
 │   └── schema.sql             ← Full DB schema — source of truth
@@ -252,6 +289,7 @@ See `PHASES.md` for full detail. Quick status:
 - [x] Supabase schema written
 - [x] GitHub repo initialized
 - [x] Supabase project created (run schema.sql)
+- [x] Company org structure defined — 6 executives + board meeting + comms protocol
 - [ ] Docker Desktop + N8N running locally, Cloudflare Tunnel configured
 - [ ] Phase 1 Claude Code session started
 
