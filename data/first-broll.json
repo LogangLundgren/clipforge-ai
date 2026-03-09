@@ -1,0 +1,36 @@
+{
+  "script_reference": "first-script.json",
+  "niche": "Dark Psychology & Persuasion Facts",
+  "b_roll_results": [
+    {
+      "query": "close up handshake between two professionals in dark office lighting",
+      "pexels_url": "https://www.pexels.com/video/close-up-video-of-people-shaking-hands-4992559/",
+      "pexels_video_id": 4992559,
+      "title": "Close Up Video of People Shaking Hands",
+      "script_moment": "hook — FBI mirroring technique intro",
+      "notes": "Close-up handshake footage, cinematic, no visible faces. Use for first 8 seconds during hook."
+    },
+    {
+      "query": "person listening intently in conversation coffee shop cinematic",
+      "pexels_url": "https://www.pexels.com/video/man-listening-to-a-person-talking-7953526/",
+      "pexels_video_id": 7953526,
+      "title": "Man Listening to a Person Talking",
+      "script_moment": "body — mirroring, head tilt, name usage sections",
+      "notes": "Person attentively listening in indoor setting. Use for middle 20 seconds during body (mirroring, head tilt, name techniques)."
+    },
+    {
+      "query": "slow motion clock ticking dramatic lighting macro",
+      "pexels_url": "https://www.pexels.com/video/clock-is-ticking-7034348/",
+      "pexels_video_id": 7034348,
+      "title": "Clock is Ticking",
+      "script_moment": "body — pause before responding technique + transition to CTA",
+      "notes": "Macro shot of vintage alarm clock with dark backdrop. Use for final body section (two-second pause technique) and transition to CTA."
+    }
+  ],
+  "download_instructions": {
+    "api_endpoint": "https://api.pexels.com/videos/videos/{video_id}",
+    "auth_header": "Authorization: PEXELS_API_KEY",
+    "select": "video_files[] where quality=hd and width >= 1080",
+    "orientation": "Filter for portrait (9:16) if available, else crop landscape to 1080x1920"
+  }
+}
